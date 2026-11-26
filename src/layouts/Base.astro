@@ -1,0 +1,43 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const siteName = 'Jenne Tadeo';
+const { title, description = "Jenne Tadeo's personal site." } = Astro.props;
+const pageTitle = title ? `${title} · ${siteName}` : siteName;
+const path = Astro.url.pathname;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title ?? siteName} />
+    <meta property="og:description" content={description} />
+    <link rel="canonical" href={new URL(path, Astro.site)} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <header class="site">
+      <div class="wrap">
+        <a class="brand" href="/">{siteName}</a>
+        <nav>
+          <a href="/" aria-current={path === '/' ? 'page' : undefined}>Posts</a>
+          <a href="https://github.com/jennetadeo">GitHub</a>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <slot />
+    </main>
+    <footer class="site">
+      <div class="wrap">© {new Date().getFullYear()} Jenne Tadeo</div>
+    </footer>
+  </body>
+</html>
