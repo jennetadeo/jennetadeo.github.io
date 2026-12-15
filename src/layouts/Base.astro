@@ -34,6 +34,9 @@ const imageUrl = image ? new URL(image, Astro.site) : undefined;
     <link rel="canonical" href={canonical} />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {import.meta.env.PROD && (
+      <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "14c200b1e86d40bebc59000204def441"}'></script>
+    )}
   </head>
   <body>
     <header class="site">
