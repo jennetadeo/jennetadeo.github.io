@@ -8,13 +8,71 @@ export async function getStaticPaths() {
 }
 
 const { post } = Astro.props;
-const { Content } = await render(post);
-const fmt = (d: Date) => d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+const { Content, headings } = await render(post);
+// Short labels for the contents list: "Round 1: Gemini Neon beats…" becomes "Round 1",
+// with the round's winner (the model named first after the colon) shown beside it.
+const shortModel = (s: string) => {
+  const m = s.match(/(Gemini\s+)?Neon|Opus\s*[\d.]+|Opus/i);
+  return m ? m[0].replace(/^Gemini\s+/i, '') : null;
+};
+const sections = headings
+  .filter((h) => h.depth === 2)
+  .map((h) => {
+    const [label, ...rest] = h.text.split(':');
+    const winner = /^round\b/i.test(label) ? shortModel(rest.join(':')) : null;
+    return { ...h, text: label.trim(), winner };
+  });
+const fmt = (d: Date) => d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 ---
 <Base title={post.data.title} description={post.data.description}>
-  <article>
+  <article class="post">
+    {sections.length > 2 && (
+      <aside class="toc" aria-label="Contents">
+        <div class="toc-inner">
+          <p class="toc-title">Contents</p>
+          <ol>
+            {sections.map((h) => <li><a href={`#${h.slug}`}>{h.text}{h.winner && <span class="toc-winner"> · {h.winner}</span>}</a></li>)}
+          </ol>
+        </div>
+      </aside>
+    )}
     <h1>{post.data.title}</h1>
     <time datetime={post.data.pubDate.toISOString()}>{fmt(post.data.pubDate)}</time>
+    {sections.length > 2 && (
+      <details class="toc-mobile">
+        <summary>Contents</summary>
+        <ol>
+          {sections.map((h) => <li><a href={`#${h.slug}`}>{h.text}{h.winner && <span class="toc-winner"> · {h.winner}</span>}</a></li>)}
+        </ol>
+      </details>
+    )}
     <Content />
   </article>
+
+  <script>
+    // Highlight the section currently being read in the side contents list.
+    const links = [...document.querySelectorAll<HTMLAnchorElement>('.toc a')];
+    const targets = links
+      .map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1))))
+      .filter((el): el is HTMLElement => el !== null);
+
+    const update = () => {
+      let current = 0;
+      targets.forEach((el, i) => {
+        if (el.getBoundingClientRect().top <= innerHeight * 0.35) current = i;
+      });
+      links.forEach((a, i) => a.classList.toggle('is-current', i === current));
+    };
+
+    if (links.length) {
+      update();
+      addEventListener('scroll', update, { passive: true });
+      addEventListener('resize', update);
+    }
+
+    // Close the phone contents list after picking a section.
+    document.querySelectorAll('.toc-mobile a').forEach((a) =>
+      a.addEventListener('click', () => a.closest('details')?.removeAttribute('open')),
+    );
+  </script>
 </Base>

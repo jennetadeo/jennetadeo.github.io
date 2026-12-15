@@ -48,3 +48,31 @@ figcaption { color: var(--muted); font-size: 0.9rem; text-align: center; margin-
 time { color: var(--muted); font-size: 0.9rem; }
 footer.site { border-top: 1px solid var(--border); padding: 2rem 0; color: var(--muted); font-size: 0.9rem; }
 footer.site a { color: var(--muted); }
+
+/* Post images */
+article figure img { display: block; margin: 0 auto; max-height: 720px; width: auto; max-width: 100%; box-shadow: 0 1px 4px rgba(0,0,0,0.12); }
+article figure.pair > div { display: flex; gap: 1rem; justify-content: center; align-items: flex-start; }
+article figure.pair img { flex: 1 1 0; min-width: 0; max-height: 640px; object-fit: contain; }
+article h2 { margin-top: 2.5rem; }
+
+/* Post contents list */
+html { scroll-padding-top: 1.5rem; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+.post { position: relative; }
+.toc ol, .toc-mobile ol { list-style: none; margin: 0; padding: 0; }
+.toc { display: none; }
+.toc-title { margin: 0 0 0.5rem; font-size: 0.8rem; font-weight: 700; color: var(--muted); }
+.toc a { display: block; padding: 0.3rem 0 0.3rem 0.75rem; border-left: 2px solid var(--border); color: var(--muted); text-decoration: none; font-size: 0.85rem; line-height: 1.35; }
+.toc a:hover { color: var(--text); }
+.toc a.is-current { color: var(--accent); border-left-color: var(--accent); font-weight: 600; }
+.toc-mobile { margin: 1.25rem 0 0.5rem; border: 1px solid var(--border); border-radius: 8px; padding: 0.6rem 0.9rem; }
+.toc-mobile summary { cursor: pointer; font-weight: 600; }
+.toc-mobile ol { margin-top: 0.5rem; }
+.toc-mobile a { display: block; padding: 0.35rem 0; text-decoration: none; font-size: 0.95rem; }
+@media (min-width: 1280px) {
+  .toc { display: block; position: absolute; top: 0; bottom: 0; right: calc(100% + 2.5rem); width: 13rem; }
+  .toc-inner { position: sticky; top: 2rem; }
+  .toc-mobile { display: none; }
+}
+.toc-winner { color: var(--muted); font-weight: 400; }
+.toc a.is-current .toc-winner { color: inherit; }
