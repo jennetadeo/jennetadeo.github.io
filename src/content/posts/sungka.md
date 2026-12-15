@@ -2,8 +2,8 @@
 title: "I made Gemini 4 Neon and Claude Opus 5.5 recreate sungka"
 description: "I had two AI models rebuild sungka, the Filipino game I grew up playing, and compared how they did."
 pubDate: 2026-12-14
-image: /images/sungka/03.png
-imageAlt: "The sungka board Gemini 4 Neon built"
+image: /images/sungka/preview.png
+imageAlt: "The final version of the sungka game"
 ---
 
 For a little over a year, I have been traveling around Latin America.
